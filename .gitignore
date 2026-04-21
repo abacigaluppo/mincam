@@ -1,0 +1,8 @@
+datasets/
+data/models/
+data/logs/
+mincam-main/
+
+__pycache__/
+*.log
+*.pyc
