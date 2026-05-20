@@ -1,0 +1,48 @@
+global_options:
+- exp_prefix: mnist
+- dataset_name: mnist
+- label_select: digit
+- hidden_layer_sizes:
+  - 128
+- hidden_layer_counts:
+  - 2
+- mask_init_method:
+  - random
+- regression_loss: False
+- simulate_pd_area_blur: False
+- simulate_directivity: False
+- mincam_sensor_gain: 0.0012243347290119763
+- mincam_sensor_saturation_val: 3.2
+- mincam_sensor_n_bits: 12
+- mincam_read_noise_std: 0.000250
+- mask_blur_kernel_sigma: [0]
+- mask_min_value: 0.0
+- mask_max_value: 1.0
+- model_vert_fov: 70
+- model_horiz_fov: 70
+- train_augmentations: True
+- batch_size:
+  - 128
+- jobs_per_gpu: 1
+
+0:
+- model_type: mincam
+- epochs: 6000
+- lrs:
+  - !!float 5e-4
+- cam_sizes: [4, 8]
+- img_sizes: [[28, 28], [28, 28]]
+- checkpoint_every_n_epochs: 10
+- checkpoint_minibatches_until: -1
+- early_stop_epochs: 200
+
+1:
+- model_type: baseline
+- epochs: 6000
+- lrs:
+  - !!float 1e-4
+- cam_sizes: [[28, 28]]
+- img_sizes: [[28, 28]]
+- checkpoint_every_n_epochs: 10
+- checkpoint_minibatches_until: -1
+- early_stop_epochs: 500

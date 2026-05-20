@@ -176,12 +176,11 @@ class Mincam(nn.Module):
         self.sensor_stats.disable()
 
     def _create_mask_blur_kernel(self):
-        # Assuming image size for blur kernel size
-        assert self.img_size == (128, 128)
-
         mask_kernel = None
 
         if self.simulate_pd_area_blur:
+            # Hardcoded kernel sizes assume a 128x128 image
+            assert self.img_size == (128, 128)
             """
             # Compute photodiode area as a function of mask height
             f = 8e-3 # mask height
@@ -191,7 +190,7 @@ class Mincam(nn.Module):
             pd_kernel_h = self.img_size[0] * pd_size_m / mask_height_m
             pd_kernel_w = self.img_size[1] * pd_size_m / mask_width_m
             """
-            # Best case when the 128x128 px image matches the pixel's field of 
+            # Best case when the 128x128 px image matches the pixel's field of
             # view
             pd_kernel_h = 7
             pd_kernel_w = 7

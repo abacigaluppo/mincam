@@ -2,6 +2,7 @@ datasets/
 data/models/
 data/logs/
 mincam-main/
+samples/
 
 __pycache__/
 *.log

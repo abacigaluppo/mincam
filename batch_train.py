@@ -53,6 +53,8 @@ def base_config(base_name, mincam_size, model_type, device, img_size,
     # Set regression_metrics
     if label_select == "people_count":
         regression_metrics = True
+    elif label_select == "car_count":
+        regression_metrics = True
     else:
         regression_metrics = False
     dataset_options["regression_metrics"] = regression_metrics
@@ -304,7 +306,7 @@ def run_batch_train():
                 jobs_per_gpu[i].extend(jobs_new[i])
     
     ### Start jobs
-    DEBUG = True
+    DEBUG = False
     if DEBUG:
         for job_list in jobs_per_gpu:
             run_jobs(job_list)

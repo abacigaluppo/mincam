@@ -241,6 +241,18 @@ def _is_file_dataset(dataset_path: Path, dnames: List[str]):
 def processed_dataset_path_from_dname(dataset_name, img_size):
     if dataset_name == "toy-example":
         return constants.DATASET_PATH / "toy-example" / ("%dx%d" % img_size)
+    elif dataset_name == "mnist":
+        return constants.DATASET_PATH / "mnist" / ("%dx%d" % img_size)
+    elif dataset_name == "animals10":
+        return constants.DATASET_PATH / "animals10" / ("%dx%d" % img_size)
+    elif dataset_name == "cifar10":
+        return constants.DATASET_PATH / "cifar10" / ("%dx%d" % img_size)
+    elif dataset_name == "pklot":
+        return constants.DATASET_PATH / "pklot" / ("%dx%d" % img_size)
+    elif dataset_name == "pklot_count":
+        return constants.DATASET_PATH / "pklot_count" / ("%dx%d" % img_size)
+    elif dataset_name == "plantdisease":
+        return constants.DATASET_PATH / "plantdisease" / ("%dx%d" % img_size)
     else:
         module_logger.error("Dataset %s not supported." % dataset_name)
         sys.exit(1)
