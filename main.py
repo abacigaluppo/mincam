@@ -911,8 +911,9 @@ def build_exp_name(model_options, dataset_options):
              dataset_options["img_size"][0], dataset_options["img_size"][1],
              model_options["model_type"])
     else:
-        return "%s-m%d_%s" % \
+        return "%s-%dx%d-m%d_%s" % \
             (model_options["base_exp_name"],
+             dataset_options["img_size"][0], dataset_options["img_size"][1],
              model_options["mincam_size"],
              model_options["model_type"])
 

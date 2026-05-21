@@ -251,6 +251,8 @@ def processed_dataset_path_from_dname(dataset_name, img_size):
         return constants.DATASET_PATH / "pklot" / ("%dx%d" % img_size)
     elif dataset_name == "pklot_count":
         return constants.DATASET_PATH / "pklot_count" / ("%dx%d" % img_size)
+    elif dataset_name in ("pklot_parking0", "pklot_parking1", "pklot_parking2"):
+        return constants.DATASET_PATH / dataset_name / ("%dx%d" % img_size)
     elif dataset_name == "plantdisease":
         return constants.DATASET_PATH / "plantdisease" / ("%dx%d" % img_size)
     else:
